@@ -91,8 +91,10 @@ No. All data stays in your WordPress database and nothing is sent to third parti
 
 1. Step 2 – the customer selects products and confirms the withdrawal.
 2. Success screen with statement number, date and time.
-3. Register of withdrawal statements in the admin.
+3. Register of withdrawal statements with the 14-day refund deadline of each withdrawal.
 4. Settings.
+5. “Prepare refund” fills in the WooCommerce refund form with the products and quantities of the statement.
+6. Confirmation email sent to the customer immediately after the withdrawal (durable medium).
 
 == Changelog ==
 
