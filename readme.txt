@@ -2,9 +2,9 @@
 Contributors: projectyordanov
 Tags: woocommerce, withdrawal, right of withdrawal, returns, gdpr
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,6 +83,10 @@ Yes – all texts (buttons, statement template, return instructions) are editabl
 
 Name, email, order, selected products, statement text, date/time, IP address and user agent – as evidence of the statement. Records are deleted automatically after the configured retention period (default 5 years).
 
+= Who can see and process the withdrawals? =
+
+Everyone who can manage the orders in WooCommerce → Orders, for example shop managers and warehouse staff with access to orders. The OtkazPro settings stay limited to users who can manage WooCommerce. Developers can change the capability with the `otkazpro_capability` filter.
+
 = Does the plugin connect to external services? =
 
 No. All data stays in your WordPress database and nothing is sent to third parties. The only HTTP requests the plugin makes are to your own site: the cache check loads your withdrawal form page to verify that it is not served from a page cache.
@@ -97,6 +101,11 @@ No. All data stays in your WordPress database and nothing is sent to third parti
 6. Confirmation email sent to the customer immediately after the withdrawal (durable medium).
 
 == Changelog ==
+
+= 2.1.1 =
+* Fix: users who can manage orders but not the WooCommerce settings (e.g. warehouse staff) can now see and process withdrawals in WooCommerce → Withdrawals. The settings stay limited to shop managers and administrators.
+* New: `otkazpro_capability` filter for the capability of the withdrawals register.
+* Tested with WordPress 7.2 and WooCommerce 11.3.
 
 = 2.1.0 =
 * New: 14-day refund deadline for every withdrawal (days left / overdue) in the register, the statement view and the order.
@@ -115,6 +124,9 @@ No. All data stays in your WordPress database and nothing is sent to third parti
 * Fixed links in My account when another plugin imitates WPML.
 
 == Upgrade Notice ==
+
+= 2.1.1 =
+Staff who manage orders but not the store settings can now see and process withdrawals.
 
 = 2.1.0 =
 Adds refund deadline tracking, a store reminder email and “Prepare refund”. Existing withdrawals of orders that were already refunded are marked as processed.

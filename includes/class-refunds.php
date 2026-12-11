@@ -252,7 +252,7 @@ class Refunds {
 	public static function handle_processed() {
 		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
 		check_admin_referer( 'py_otkaz_processed_' . $id );
-		if ( ! current_user_can( Admin::CAP ) ) {
+		if ( ! current_user_can( Admin::cap() ) ) {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'otkazpro' ) );
 		}
 		$s = Submission::get( $id );

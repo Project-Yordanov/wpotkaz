@@ -15,7 +15,11 @@ defined( 'ABSPATH' ) || exit;
 class Admin {
 
 	const PAGE = 'otkazpro';
-	const CAP  = 'manage_woocommerce';
+
+	/**
+	 * Capability for the settings and setup notices.
+	 */
+	const CAP = 'manage_woocommerce';
 	const AGENCY_URL = 'https://projectyordanov.com/?utm_source=otkazpro&utm_medium=plugin&utm_campaign=wp-admin';
 
 	/**
@@ -41,6 +45,19 @@ class Admin {
 	}
 
 	/**
+	 * Capability for the register: viewing, processing, resending and exporting withdrawals.
+	 *
+	 * Defaults to the capability of the WooCommerce → Orders screen, so everyone who processes
+	 * orders (e.g. warehouse staff) sees the withdrawals too. Filter: `otkazpro_capability`.
+	 *
+	 * @return string
+	 */
+	public static function cap() {
+		$cap = apply_filters( 'otkazpro_capability', 'edit_others_shop_orders' );
+		return is_string( $cap ) && '' !== $cap ? $cap : self::CAP;
+	}
+
+	/**
 	 * Admin page URL.
 	 *
 	 * @param array $args Query args.
@@ -61,14 +78,14 @@ class Admin {
 		if ( $count ) {
 			$menu .= ' <span class="awaiting-mod count-' . (int) $count . '"><span class="pending-count">' . (int) $count . '</span></span>';
 		}
-		add_submenu_page( 'woocommerce', $title, $menu, self::CAP, self::PAGE, array( __CLASS__, 'render' ) );
+		add_submenu_page( 'woocommerce', $title, $menu, self::cap(), self::PAGE, array( __CLASS__, 'render' ) );
 	}
 
 	/**
 	 * Page router.
 	 */
 	public static function render() {
-		if ( ! current_user_can( self::CAP ) ) {
+		if ( ! current_user_can( self::cap() ) ) {
 			wp_die( esc_html__( 'You do not have permission to view this page.', 'otkazpro' ) );
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -83,7 +100,9 @@ class Admin {
 		?>
 		<div class="wrap otkazpro-admin">
 			<h1 class="wp-heading-inline"><?php esc_html_e( 'Withdrawals from contract', 'otkazpro' ); ?></h1>
-			<a href="<?php echo esc_url( Settings::url() ); ?>" class="page-title-action"><?php esc_html_e( 'Settings', 'otkazpro' ); ?></a>
+			<?php if ( current_user_can( self::CAP ) ) : ?>
+				<a href="<?php echo esc_url( Settings::url() ); ?>" class="page-title-action"><?php esc_html_e( 'Settings', 'otkazpro' ); ?></a>
+			<?php endif; ?>
 			<hr class="wp-header-end" />
 			<form method="get">
 				<input type="hidden" name="page" value="<?php echo esc_attr( self::PAGE ); ?>" />
@@ -267,7 +286,7 @@ class Admin {
 	public static function resend() {
 		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
 		check_admin_referer( 'py_otkaz_resend_' . $id );
-		if ( ! current_user_can( self::CAP ) ) {
+		if ( ! current_user_can( self::cap() ) ) {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'otkazpro' ) );
 		}
 		$s  = Submission::get( $id );
@@ -289,7 +308,7 @@ class Admin {
 	 */
 	public static function export_csv() {
 		check_admin_referer( 'otkazpro_export' );
-		if ( ! current_user_can( self::CAP ) ) {
+		if ( ! current_user_can( self::cap() ) ) {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'otkazpro' ) );
 		}
 
