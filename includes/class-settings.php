@@ -38,6 +38,7 @@ class Settings {
 		add_action( 'woocommerce_update_options_' . self::TAB, array( __CLASS__, 'save' ) );
 		add_action( 'woocommerce_admin_field_py_otkaz_info', array( __CLASS__, 'field_info' ) );
 		add_action( 'woocommerce_admin_field_py_otkaz_cache', array( __CLASS__, 'field_cache' ) );
+		add_action( 'woocommerce_admin_field_py_otkaz_test_email', array( __CLASS__, 'field_test_email' ) );
 		add_action( 'switch_locale', array( __CLASS__, 'reset_defaults' ) );
 		add_action( 'restore_previous_locale', array( __CLASS__, 'reset_defaults' ) );
 	}
@@ -291,6 +292,38 @@ class Settings {
 	}
 
 	/**
+	 * "Send test email" button.
+	 *
+	 * @param array $value Field.
+	 */
+	public static function field_test_email( $value ) {
+		$mailer = function_exists( 'WC' ) ? WC()->mailer()->get_emails() : array();
+		$email  = isset( $mailer['PY_Otkaz_Admin_Notification'] ) ? $mailer['PY_Otkaz_Admin_Notification'] : null;
+		?>
+		<tr valign="top">
+			<th scope="row" class="titledesc"><?php echo esc_html( $value['title'] ); ?></th>
+			<td class="forminp">
+				<p><a class="button" href="<?php echo esc_url( Emails::test_url() ); ?>"><?php esc_html_e( 'Send test email', 'otkazpro' ); ?></a></p>
+				<p class="description"><?php esc_html_e( 'Sends a test email to the store notification email(s) above. Save the changes first if you edited them.', 'otkazpro' ); ?></p>
+				<?php if ( $email && ! $email->is_enabled() ) : ?>
+					<p class="description" style="color:#b32d2e">
+						<?php
+						echo wp_kses_post(
+							sprintf(
+								/* translators: %s: link to WooCommerce emails settings */
+								__( 'The “New withdrawal” email is disabled in %s. The store is not notified about new withdrawals.', 'otkazpro' ),
+								'<a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=email&section=' . strtolower( 'PY_Otkaz_Admin_Notification' ) ) ) . '">' . esc_html__( 'WooCommerce → Settings → Emails', 'otkazpro' ) . '</a>'
+							)
+						);
+						?>
+					</p>
+				<?php endif; ?>
+			</td>
+		</tr>
+		<?php
+	}
+
+	/**
 	 * Field definitions.
 	 *
 	 * @return array
@@ -447,6 +480,11 @@ class Settings {
 				'css'      => 'min-width:420px;',
 				'default'  => $d['notify_emails'],
 				'desc_tip' => __( 'Comma-separated. Receives the “New withdrawal” notification.', 'otkazpro' ),
+			),
+			array(
+				'title' => __( 'Test email', 'otkazpro' ),
+				'id'    => self::PREFIX . 'test_email',
+				'type'  => 'py_otkaz_test_email',
 			),
 			array(
 				'title'   => __( 'Link in order emails', 'otkazpro' ),

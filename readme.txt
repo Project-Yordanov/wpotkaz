@@ -4,7 +4,7 @@ Tags: woocommerce, withdrawal, right of withdrawal, returns, gdpr
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.1
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,7 +102,8 @@ No. All data stays in your WordPress database and nothing is sent to third parti
 
 == Changelog ==
 
-= 2.1.1 =
+= 2.2.0 =
+* New: “Send test email” button in WooCommerce → Settings → Withdrawal checks that the store notification email(s) receive the plugin's emails. The settings also warn when the “New withdrawal” email is disabled.
 * Fix: users who can manage orders but not the WooCommerce settings (e.g. warehouse staff) can now see and process withdrawals in WooCommerce → Withdrawals. The settings stay limited to shop managers and administrators.
 * New: `otkazpro_capability` filter for the capability of the withdrawals register.
 * Tested with WordPress 7.2 and WooCommerce 11.3.
@@ -125,8 +126,8 @@ No. All data stays in your WordPress database and nothing is sent to third parti
 
 == Upgrade Notice ==
 
-= 2.1.1 =
-Staff who manage orders but not the store settings can now see and process withdrawals.
+= 2.2.0 =
+Adds a “Send test email” button for the store notifications. Staff who manage orders but not the store settings can now see and process withdrawals.
 
 = 2.1.0 =
 Adds refund deadline tracking, a store reminder email and “Prepare refund”. Existing withdrawals of orders that were already refunded are marked as processed.

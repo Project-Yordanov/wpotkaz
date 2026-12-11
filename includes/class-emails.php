@@ -18,6 +18,7 @@ class Emails {
 	 * Hooks.
 	 */
 	public static function init() {
+		add_action( 'admin_post_otkazpro_test_email', array( __CLASS__, 'handle_test' ) );
 		add_filter( 'woocommerce_email_classes', array( __CLASS__, 'register' ) );
 		add_action( 'woocommerce_email_after_order_table', array( __CLASS__, 'order_email_link' ), 20, 4 );
 		// Runs after email customizers (VillaTheme uses 999) have built the final message.
@@ -203,5 +204,60 @@ class Emails {
 			esc_url( $url ),
 			esc_html( $label )
 		);
+	}
+
+	/**
+	 * "Send test email" button URL.
+	 *
+	 * @return string
+	 */
+	public static function test_url() {
+		return wp_nonce_url( admin_url( 'admin-post.php?action=otkazpro_test_email' ), 'otkazpro_test_email' );
+	}
+
+	/**
+	 * Send a test email to the store notification address(es), in the site language and the WooCommerce email design.
+	 */
+	public static function handle_test() {
+		check_admin_referer( 'otkazpro_test_email' );
+		if ( ! current_user_can( Admin::CAP ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'otkazpro' ) );
+		}
+
+		$to     = (string) Settings::get( 'notify_emails' );
+		$result = array(
+			'ok'    => false,
+			'to'    => $to,
+			'error' => '',
+		);
+
+		if ( '' !== trim( $to ) ) {
+			$catch = function ( $error ) use ( &$result ) {
+				if ( is_wp_error( $error ) ) {
+					$result['error'] = $error->get_error_message();
+				}
+			};
+			add_action( 'wp_mail_failed', $catch );
+			$state = I18n::switch_to_site_language();
+			try {
+				$mailer  = WC()->mailer();
+				$heading = __( 'OtkazPro test email', 'otkazpro' );
+				/* translators: %s: site title */
+				$subject = sprintf( __( '[%s] OtkazPro test email', 'otkazpro' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) );
+				$body    = '<p>' . esc_html__( 'This is a test email from OtkazPro. The notifications about new withdrawals and the refund reminders are sent to this address.', 'otkazpro' ) . '</p>'
+					. '<p>' . esc_html__( 'If you received it, the store notifications work. No action is needed.', 'otkazpro' ) . '</p>';
+				$result['ok'] = (bool) $mailer->send( $to, $subject, $mailer->wrap_message( $heading, $body ) );
+			} finally {
+				I18n::restore( $state );
+				remove_action( 'wp_mail_failed', $catch );
+			}
+			if ( ! $result['ok'] ) {
+				wc_get_logger()->error( 'Test email could not be sent: ' . $result['error'], array( 'source' => 'otkazpro' ) );
+			}
+		}
+
+		set_transient( 'py_otkaz_test_email_' . get_current_user_id(), $result, 5 * MINUTE_IN_SECONDS );
+		wp_safe_redirect( add_query_arg( 'otkazpro_msg', 'test_email', Settings::url() ) );
+		exit;
 	}
 }

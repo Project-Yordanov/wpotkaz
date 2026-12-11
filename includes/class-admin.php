@@ -53,7 +53,7 @@ class Admin {
 	 * @return string
 	 */
 	public static function cap() {
-		$cap = apply_filters( 'otkazpro_capability', 'edit_others_shop_orders' );
+		$cap = apply_filters( 'otkazpro_capability', 'edit_shop_orders' );
 		return is_string( $cap ) && '' !== $cap ? $cap : self::CAP;
 	}
 
@@ -433,6 +433,8 @@ class Admin {
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'The withdrawal form page is set up. Check it and add the link to your footer.', 'otkazpro' ) . '</p></div>';
 		} elseif ( 'page_failed' === $msg ) {
 			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'The page could not be updated. Add [otkazpro] to the page manually and select it in the settings.', 'otkazpro' ) . '</p></div>';
+		} elseif ( 'test_email' === $msg ) {
+			self::test_email_notice();
 		} elseif ( 'resend_failed' === $msg ) {
 			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'The email could not be sent. Check your SMTP settings and WooCommerce → Status → Logs (source “otkazpro”).', 'otkazpro' ) . '</p></div>';
 		}
@@ -470,6 +472,26 @@ class Admin {
 				esc_url( Settings::url() ),
 				esc_html__( 'Open settings', 'otkazpro' )
 			);
+		}
+	}
+
+	/**
+	 * Result of "Send test email".
+	 */
+	private static function test_email_notice() {
+		$key    = 'py_otkaz_test_email_' . get_current_user_id();
+		$result = get_transient( $key );
+		if ( ! is_array( $result ) ) {
+			return;
+		}
+		delete_transient( $key );
+		if ( '' === trim( (string) $result['to'] ) ) {
+			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'No store notification email is set. Enter at least one address and save the changes.', 'otkazpro' ) . '</p></div>';
+		} elseif ( $result['ok'] ) {
+			/* translators: %s: email address(es) */
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( __( 'Test email sent to %s. If it does not arrive within a few minutes, check the spam folder and your SMTP settings.', 'otkazpro' ), $result['to'] ) ) . '</p></div>';
+		} else {
+			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'The test email could not be sent. Check your SMTP settings.', 'otkazpro' ) . ( $result['error'] ? ' <code>' . esc_html( $result['error'] ) . '</code>' : '' ) . '</p></div>';
 		}
 	}
 
