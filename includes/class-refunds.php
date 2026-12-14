@@ -22,6 +22,8 @@ class Refunds {
 	 */
 	public static function init() {
 		add_action( 'woocommerce_order_refunded', array( __CLASS__, 'on_refund' ), 10, 2 );
+		add_action( 'py_otkaz_after_submission', array( __CLASS__, 'on_submission' ), 10, 2 );
+		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'on_status_changed' ), 20, 4 );
 		add_action( Install::CRON_HOOK, array( __CLASS__, 'send_reminders' ) );
 
 		if ( is_admin() ) {
@@ -89,8 +91,103 @@ class Refunds {
 	}
 
 	/**
+	 * Has the shop received no payment for the order, so there is nothing to refund?
+	 *
+	 * WooCommerce sets the paid date when the payment is received: on payment for online
+	 * gateways, when the order is completed for cash on delivery. An order with a zero total,
+	 * or without a paid date that is not in a paid status (e.g. on hold, cancelled, trashed),
+	 * or a cash on delivery order that is not completed yet, has no money to return. Orders in
+	 * a paid status of other methods count as paid even without a paid date (e.g. a bank
+	 * transfer for virtual products moved to processing by hand).
+	 *
+	 * @param \WC_Order $order Order.
+	 * @return bool
+	 */
+	public static function nothing_to_refund( $order ) {
+		if ( (float) $order->get_total() <= 0 ) {
+			$nothing = true;
+		} elseif ( $order->get_date_paid() ) {
+			$nothing = false;
+		} else {
+			$nothing = 'cod' === $order->get_payment_method() || ! $order->has_status( wc_get_is_paid_statuses() );
+		}
+		return (bool) apply_filters( 'otkazpro_nothing_to_refund', $nothing, $order );
+	}
+
+	/**
+	 * Keep the statements of an order in step with its payment: open statements of an unpaid
+	 * order are marked as processed ("No payment to refund"); such statements are reopened
+	 * when a payment is received later.
+	 *
+	 * @param \WC_Order $order Order.
+	 */
+	public static function sync_order( $order ) {
+		if ( ! $order instanceof \WC_Order || $order instanceof \WC_Order_Refund ) {
+			return;
+		}
+		$submissions = Submission::for_order( $order->get_id() );
+		if ( ! $submissions ) {
+			return;
+		}
+		$nothing = self::nothing_to_refund( $order );
+		foreach ( $submissions as $s ) {
+			if ( $nothing && ! $s->processed_gmt ) {
+				$s->set_processed( 'unpaid' );
+				/* translators: %s: statement number */
+				$order->add_order_note( sprintf( __( 'Withdrawal %s marked as processed: no payment has been received for the order, so there is nothing to refund.', 'otkazpro' ), $s->number ) );
+			} elseif ( ! $nothing && 'unpaid' === $s->processed_by ) {
+				$s->set_processed( '' );
+				$order->add_order_note(
+					sprintf(
+						/* translators: 1: statement number, 2: date */
+						__( 'Withdrawal %1$s reopened: a payment has been received for the order. Refund due by %2$s.', 'otkazpro' ),
+						$s->number,
+						wp_date( get_option( 'date_format' ), $s->refund_due() )
+					)
+				);
+			}
+		}
+	}
+
+	/**
+	 * A statement was submitted.
+	 *
+	 * @param Submission $submission Submission.
+	 * @param \WC_Order  $order      Order.
+	 */
+	public static function on_submission( $submission, $order ) {
+		self::sync_order( $order );
+	}
+
+	/**
+	 * The order status changed (the paid date is set by then).
+	 *
+	 * @param int       $order_id Order ID.
+	 * @param string    $from     Old status.
+	 * @param string    $to       New status.
+	 * @param \WC_Order $order    Order.
+	 */
+	public static function on_status_changed( $order_id, $from, $to, $order = null ) {
+		self::sync_order( $order instanceof \WC_Order ? $order : Verifier::get_order( $order_id ) );
+	}
+
+	/**
+	 * Upgrade to DB 1.2.0: open statements of unpaid orders count as "No payment to refund".
+	 */
+	public static function migrate_unpaid() {
+		global $wpdb;
+		$ids = $wpdb->get_col( $wpdb->prepare( 'SELECT DISTINCT order_id FROM %i WHERE processed_gmt IS NULL', Install::table() ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( (array) $ids as $order_id ) {
+			$order = Verifier::get_order( $order_id );
+			if ( $order ) {
+				self::sync_order( $order );
+			}
+		}
+	}
+
+	/**
 	 * Daily: one email to the store with open statements whose refund deadline is near or past.
-	 * Every statement is included at most once.
+	 * Every statement is included at most once. Statements of unpaid orders are left out.
 	 */
 	public static function send_reminders() {
 		global $wpdb;
@@ -101,7 +198,19 @@ class Refunds {
 		if ( ! $rows ) {
 			return;
 		}
-		$submissions = array_map( array( Submission::class, 'from_row' ), $rows );
+		$submissions = array();
+		foreach ( $rows as $row ) {
+			$s     = Submission::from_row( $row );
+			$order = Verifier::get_order( $s->order_id );
+			if ( $order && self::nothing_to_refund( $order ) ) {
+				self::sync_order( $order );
+				continue;
+			}
+			$submissions[] = $s;
+		}
+		if ( ! $submissions ) {
+			return;
+		}
 
 		$emails = WC()->mailer()->get_emails();
 		$email  = isset( $emails['PY_Otkaz_Admin_Refund_Reminder'] ) ? $emails['PY_Otkaz_Admin_Refund_Reminder'] : null;
@@ -168,7 +277,13 @@ class Refunds {
 	public static function badge( $s ) {
 		$state = $s->refund_state();
 		if ( 'processed' === $state ) {
-			$label = 'refund' === $s->processed_by ? __( 'Refunded', 'otkazpro' ) : __( 'Processed', 'otkazpro' );
+			if ( 'refund' === $s->processed_by ) {
+				$label = __( 'Refunded', 'otkazpro' );
+			} elseif ( 'unpaid' === $s->processed_by ) {
+				$label = __( 'No payment to refund', 'otkazpro' );
+			} else {
+				$label = __( 'Processed', 'otkazpro' );
+			}
 			return '<mark class="otkazpro-badge otkazpro-badge--ok" title="' . esc_attr( Util::format_gmt( $s->processed_gmt, 'datetime' ) ) . '">' . esc_html( $label ) . '</mark>';
 		}
 		$days = $s->refund_days_left();

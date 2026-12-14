@@ -2,9 +2,9 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: OtkazPro 2.2.0\n"
+"Project-Id-Version: OtkazPro 2.3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 12:53+0000\n"
+"POT-Creation-Date: 2026-12-14 08:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -61,7 +61,7 @@ msgid "%1$s – %2$d of %3$d"
 msgstr ""
 
 #. translators: %d: number of days
-#: includes/class-refunds.php:185
+#: includes/class-refunds.php:291
 #, php-format
 msgid "%d day left"
 msgid_plural "%d days left"
@@ -495,7 +495,7 @@ msgstr ""
 msgid "Made to the consumer’s specifications or personalised"
 msgstr ""
 
-#: includes/class-refunds.php:211
+#: includes/class-refunds.php:317
 msgid "Mark as processed"
 msgstr ""
 
@@ -533,6 +533,10 @@ msgstr ""
 
 #: includes/class-admin.php:378
 msgid "No"
+msgstr ""
+
+#: includes/class-refunds.php:274
+msgid "No payment to refund"
 msgstr ""
 
 #: includes/class-exclusions.php:247
@@ -744,7 +748,7 @@ msgid "Overdue"
 msgstr ""
 
 #. translators: %d: number of days
-#: includes/class-refunds.php:179
+#: includes/class-refunds.php:285
 #, php-format
 msgid "Overdue by %d day"
 msgid_plural "Overdue by %d days"
@@ -802,7 +806,7 @@ msgstr ""
 msgid "Please keep this email – it is your confirmation of the withdrawal."
 msgstr ""
 
-#: includes/class-refunds.php:245
+#: includes/class-refunds.php:351
 msgid "Prepare refund"
 msgstr ""
 
@@ -811,7 +815,7 @@ msgid "Print"
 msgstr ""
 
 #: includes/class-admin-list-table.php:150
-#: includes/class-refunds.php:171
+#: includes/class-refunds.php:276
 msgid "Processed"
 msgstr ""
 
@@ -899,12 +903,12 @@ msgstr ""
 
 #. translators: %s: date
 #: includes/class-admin.php:176
-#: includes/class-refunds.php:189
+#: includes/class-refunds.php:295
 #, php-format
 msgid "Refund due by %s"
 msgstr ""
 
-#: includes/class-refunds.php:183
+#: includes/class-refunds.php:289
 msgid "Refund due today"
 msgstr ""
 
@@ -912,7 +916,7 @@ msgstr ""
 msgid "Refund the payments received, including standard delivery costs, without undue delay and not later than 14 days from today. You may withhold the refund until you have received the goods back or proof of sending."
 msgstr ""
 
-#: includes/class-refunds.php:171
+#: includes/class-refunds.php:272
 msgid "Refunded"
 msgstr ""
 
@@ -920,7 +924,7 @@ msgstr ""
 msgid "Refunds are marked as processed automatically when you create a refund in the order. If a withdrawal needs no refund, use “Mark as processed” in WooCommerce → Withdrawals."
 msgstr ""
 
-#: includes/class-refunds.php:211
+#: includes/class-refunds.php:317
 msgid "Reopen"
 msgstr ""
 
@@ -1356,9 +1360,15 @@ msgid "Withdrawal"
 msgstr ""
 
 #. translators: 1: statement number, 2: refund ID
-#: includes/class-refunds.php:87
+#: includes/class-refunds.php:89
 #, php-format
 msgid "Withdrawal %1$s marked as processed (refund #%2$d)."
+msgstr ""
+
+#. translators: 1: statement number, 2: date
+#: includes/class-refunds.php:134
+#, php-format
+msgid "Withdrawal %1$s reopened: a payment has been received for the order. Refund due by %2$s."
 msgstr ""
 
 #. translators: 1: statement number, 2: items
@@ -1375,19 +1385,25 @@ msgstr ""
 
 #. translators: %s: statement number
 #: includes/class-admin.php:150
-#: includes/class-refunds.php:244
+#: includes/class-refunds.php:350
 #, php-format
 msgid "Withdrawal %s"
 msgstr ""
 
 #. translators: %s: statement number
-#: includes/class-refunds.php:267
+#: includes/class-refunds.php:373
 #, php-format
 msgid "Withdrawal %s marked as processed."
 msgstr ""
 
 #. translators: %s: statement number
-#: includes/class-refunds.php:269
+#: includes/class-refunds.php:128
+#, php-format
+msgid "Withdrawal %s marked as processed: no payment has been received for the order, so there is nothing to refund."
+msgstr ""
+
+#. translators: %s: statement number
+#: includes/class-refunds.php:375
 #, php-format
 msgid "Withdrawal %s reopened."
 msgstr ""
@@ -1409,7 +1425,7 @@ msgstr ""
 #: includes/class-account.php:65
 #: includes/class-admin.php:706
 #: includes/class-form.php:283
-#: includes/class-install.php:261
+#: includes/class-install.php:264
 msgid "Withdrawal from contract"
 msgstr ""
 

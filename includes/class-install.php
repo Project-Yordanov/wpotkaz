@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Install {
 
-	const DB_VERSION        = '1.1.0';
+	const DB_VERSION        = '1.2.0';
 	const DB_VERSION_OPTION = 'py_otkaz_db_version';
 	const CRON_HOOK         = 'py_otkaz_daily_cleanup';
 	const PAGE_SLUG         = 'otkaz-ot-dogovor';
@@ -149,6 +149,9 @@ class Install {
 		self::create_tables();
 		if ( '' !== $from && version_compare( $from, '1.1.0', '<' ) ) {
 			Refunds::migrate_existing();
+		}
+		if ( '' !== $from && version_compare( $from, '1.2.0', '<' ) ) {
+			Refunds::migrate_unpaid();
 		}
 		update_option( self::DB_VERSION_OPTION, self::DB_VERSION, false );
 	}

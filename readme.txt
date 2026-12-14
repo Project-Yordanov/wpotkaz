@@ -4,7 +4,7 @@ Tags: woocommerce, withdrawal, right of withdrawal, returns, gdpr
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,6 +102,11 @@ No. All data stays in your WordPress database and nothing is sent to third parti
 
 == Changelog ==
 
+= 2.3.0 =
+* New: withdrawals of orders without a received payment (e.g. cash on delivery before delivery, unpaid bank transfer) are marked “No payment to refund” automatically. They get no refund deadline and no reminder. If a payment is received later, the withdrawal is reopened with its refund deadline.
+* New: `otkazpro_nothing_to_refund` filter.
+* Existing open withdrawals of unpaid orders are updated on upgrade.
+
 = 2.2.0 =
 * New: “Send test email” button in WooCommerce → Settings → Withdrawal checks that the store notification email(s) receive the plugin's emails. The settings also warn when the “New withdrawal” email is disabled.
 * Fix: users who can manage orders but not the WooCommerce settings (e.g. warehouse staff) can now see and process withdrawals in WooCommerce → Withdrawals. The settings stay limited to shop managers and administrators.
@@ -125,6 +130,9 @@ No. All data stays in your WordPress database and nothing is sent to third parti
 * Fixed links in My account when another plugin imitates WPML.
 
 == Upgrade Notice ==
+
+= 2.3.0 =
+Withdrawals of unpaid orders (e.g. cash on delivery before delivery) no longer show a refund deadline or trigger reminders.
 
 = 2.2.0 =
 Adds a “Send test email” button for the store notifications. Staff who manage orders but not the store settings can now see and process withdrawals.
