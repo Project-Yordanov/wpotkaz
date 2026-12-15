@@ -2,9 +2,9 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: OtkazPro 2.3.0\n"
+"Project-Id-Version: OtkazPro 2.4.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 08:26+0000\n"
+"POT-Creation-Date: 2026-12-15 11:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,13 +21,13 @@ msgid "%1$d of %2$d"
 msgstr ""
 
 #. translators: 1: plugin name, 2: version, 3: agency name with link
-#: includes/class-admin.php:609
+#: includes/class-admin.php:622
 #, php-format
 msgid "%1$s %2$s · developed by %3$s"
 msgstr ""
 
 #. translators: 1: product name, 2: quantity
-#: includes/class-submission.php:381
+#: includes/class-submission.php:389
 #, php-format
 msgid "%1$s (%2$d pcs.)"
 msgstr ""
@@ -48,7 +48,7 @@ msgid "%1$s submitted a withdrawal from the contract for order #%2$s."
 msgstr ""
 
 #. translators: 1: product name, 2: quantity
-#: includes/class-submission.php:319
+#: includes/class-submission.php:327
 #: templates/form-success.php:57
 #, php-format
 msgid "%1$s × %2$d"
@@ -61,7 +61,7 @@ msgid "%1$s – %2$d of %3$d"
 msgstr ""
 
 #. translators: %d: number of days
-#: includes/class-refunds.php:291
+#: includes/class-refunds.php:318
 #, php-format
 msgid "%d day left"
 msgid_plural "%d days left"
@@ -69,7 +69,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: date and time
-#: includes/class-settings.php:281
+#: includes/class-settings.php:292
 #, php-format
 msgid "(last check: %s)"
 msgstr ""
@@ -84,12 +84,12 @@ msgstr ""
 msgid "1 pc."
 msgstr ""
 
-#: includes/class-submission.php:460
+#: includes/class-submission.php:468
 msgid "A withdrawal cannot be submitted online for this order in its current status. Please contact us."
 msgstr ""
 
 #. translators: %s: product name
-#: includes/class-submission.php:483
+#: includes/class-submission.php:491
 #, php-format
 msgid "A withdrawal for “%s” has already been submitted."
 msgstr ""
@@ -98,15 +98,15 @@ msgstr ""
 msgid "A withdrawal has already been submitted for all eligible products in this order. The confirmations were sent to your email."
 msgstr ""
 
-#: includes/class-settings.php:550
+#: includes/class-settings.php:562
 msgid "Accent colour"
 msgstr ""
 
-#: includes/class-settings.php:242
+#: includes/class-settings.php:253
 msgid "Add this link to the footer / menu with the text “Withdraw from the contract here”. Customers can use it without logging in."
 msgstr ""
 
-#: includes/class-settings.php:497
+#: includes/class-settings.php:508
 msgid "Adds a “Withdraw from the contract here” link (works without login) to these customer emails."
 msgstr ""
 
@@ -116,14 +116,14 @@ msgid "Adds the online withdrawal function required by EU Directive 2023/2673 (B
 msgstr ""
 
 #: includes/class-admin-list-table.php:136
-#: includes/class-admin.php:215
-#: includes/class-admin.php:363
+#: includes/class-admin.php:220
+#: includes/class-admin.php:370
 #: templates/emails/parts/otkaz-details.php:51
 #: templates/emails/plain/parts/otkaz-details.php:27
 msgid "After the deadline"
 msgstr ""
 
-#: includes/class-admin.php:151
+#: includes/class-admin.php:152
 msgid "All withdrawals"
 msgstr ""
 
@@ -133,7 +133,7 @@ msgstr ""
 msgid "Already refunded: %d pcs."
 msgstr ""
 
-#: includes/class-settings.php:596
+#: includes/class-settings.php:608
 msgid "Also delete all withdrawal records when the plugin is deleted. Off = records are kept as evidence."
 msgstr ""
 
@@ -155,7 +155,7 @@ msgstr ""
 msgid "Any refund status"
 msgstr ""
 
-#: includes/class-settings.php:544
+#: includes/class-settings.php:556
 msgid "Appearance"
 msgstr ""
 
@@ -163,16 +163,16 @@ msgstr ""
 msgid "Back to the shop"
 msgstr ""
 
-#: templates/form-order.php:201
+#: templates/form-order.php:217
 msgid "By clicking the button you send a statement of withdrawal from the contract for the selected products. You will receive a confirmation with the date and time of submission by email."
 msgstr ""
 
-#: includes/class-settings.php:267
+#: includes/class-settings.php:278
 msgid "Cached"
 msgstr ""
 
-#: includes/class-admin.php:456
-#: includes/class-settings.php:287
+#: includes/class-admin.php:469
+#: includes/class-settings.php:298
 msgid "Check cache now"
 msgstr ""
 
@@ -180,15 +180,15 @@ msgstr ""
 msgid "Choose"
 msgstr ""
 
-#: includes/class-settings.php:244
+#: includes/class-settings.php:255
 msgid "Choose the page that contains the [otkazpro] shortcode."
 msgstr ""
 
-#: includes/class-settings.php:482
+#: includes/class-settings.php:493
 msgid "Comma-separated. Receives the “New withdrawal” notification."
 msgstr ""
 
-#: includes/class-settings.php:338
+#: includes/class-settings.php:349
 msgid "Completed order"
 msgstr ""
 
@@ -201,7 +201,7 @@ msgstr ""
 msgid "Confirmation"
 msgstr ""
 
-#: includes/class-settings.php:430
+#: includes/class-settings.php:441
 msgid "Confirmation button"
 msgstr ""
 
@@ -209,19 +209,19 @@ msgstr ""
 msgid "Confirmation of your withdrawal {otkaz_number} – order #{order_number}"
 msgstr ""
 
-#: includes/class-admin.php:349
+#: includes/class-admin.php:356
 msgid "Confirmation sent (UTC)"
 msgstr ""
 
-#: includes/class-settings.php:557
+#: includes/class-settings.php:569
 msgid "Corner radius"
 msgstr ""
 
-#: includes/class-admin.php:551
+#: includes/class-admin.php:564
 msgid "Create a separate page"
 msgstr ""
 
-#: includes/class-settings.php:268
+#: includes/class-settings.php:279
 msgid "Critical"
 msgstr ""
 
@@ -230,12 +230,12 @@ msgstr ""
 msgid "Customer"
 msgstr ""
 
-#: includes/class-admin.php:332
+#: includes/class-admin.php:337
 msgid "Customer ID"
 msgstr ""
 
-#: includes/class-admin.php:145
-#: includes/class-admin.php:348
+#: includes/class-admin.php:146
+#: includes/class-admin.php:355
 msgid "Customer confirmation"
 msgstr ""
 
@@ -243,7 +243,7 @@ msgstr ""
 msgid "Customer order pages of the withdrawal form are cached"
 msgstr ""
 
-#: includes/class-settings.php:575
+#: includes/class-settings.php:587
 msgid "Data retention"
 msgstr ""
 
@@ -254,22 +254,22 @@ msgstr ""
 #: includes/class-admin-list-table.php:70
 #: includes/class-admin-list-table.php:132
 #: includes/class-admin.php:136
-#: includes/class-admin.php:338
+#: includes/class-admin.php:343
 #: templates/emails/parts/otkaz-details.php:46
 msgid "Deadline"
 msgstr ""
 
-#: includes/class-settings.php:592
+#: includes/class-settings.php:604
 msgid "Delete data on uninstall"
 msgstr ""
 
 #. translators: %s: agency name with link
-#: includes/class-admin.php:590
+#: includes/class-admin.php:603
 #, php-format
 msgid "Developed by %s"
 msgstr ""
 
-#: includes/class-admin.php:243
+#: includes/class-admin.php:248
 msgid "Disabled"
 msgstr ""
 
@@ -281,28 +281,28 @@ msgstr ""
 msgid "Done"
 msgstr ""
 
-#: includes/class-admin.php:552
+#: includes/class-admin.php:565
 msgid "Edit the page manually"
 msgstr ""
 
-#: includes/class-settings.php:374
+#: includes/class-settings.php:385
 msgid "Eligible order statuses"
 msgstr ""
 
 #: includes/class-admin.php:135
-#: includes/class-admin.php:334
+#: includes/class-admin.php:339
 #: includes/class-privacy.php:97
 #: templates/emails/parts/otkaz-details.php:31
 #: templates/emails/plain/parts/otkaz-details.php:20
 msgid "Email"
 msgstr ""
 
-#: templates/form-order.php:119
+#: templates/form-order.php:135
 msgid "Email for the confirmation"
 msgstr ""
 
 #: includes/class-admin-list-table.php:143
-#: includes/class-admin.php:228
+#: includes/class-admin.php:233
 msgid "Email not sent"
 msgstr ""
 
@@ -310,12 +310,12 @@ msgstr ""
 msgid "Email used for the order"
 msgstr ""
 
-#: includes/class-settings.php:467
+#: includes/class-settings.php:478
 msgid "Emails"
 msgstr ""
 
 #. translators: 1: product name, 2: maximum quantity
-#: includes/class-submission.php:489
+#: includes/class-submission.php:497
 #, php-format
 msgid "Enter a quantity between 1 and %2$d for “%1$s”."
 msgstr ""
@@ -344,8 +344,8 @@ msgstr ""
 msgid "Excluded from the right of withdrawal"
 msgstr ""
 
-#: includes/class-admin-list-table.php:192
-#: includes/class-admin.php:197
+#: includes/class-admin-list-table.php:193
+#: includes/class-admin.php:202
 msgid "Excluded product"
 msgstr ""
 
@@ -356,19 +356,19 @@ msgstr ""
 msgid "Excluded product: %s"
 msgstr ""
 
-#: includes/class-admin.php:337
+#: includes/class-admin.php:342
 msgid "Excluded products"
 msgstr ""
 
-#: includes/class-admin-list-table.php:178
+#: includes/class-admin-list-table.php:179
 msgid "Export CSV"
 msgstr ""
 
-#: includes/class-admin.php:241
+#: includes/class-admin.php:246
 msgid "Failed"
 msgstr ""
 
-#: includes/class-admin-list-table.php:156
+#: includes/class-admin-list-table.php:157
 msgid "Filter"
 msgstr ""
 
@@ -380,19 +380,19 @@ msgstr ""
 msgid "Find your order"
 msgstr ""
 
-#: includes/class-settings.php:362
+#: includes/class-settings.php:373
 msgid "Form URL"
 msgstr ""
 
-#: includes/class-settings.php:352
+#: includes/class-settings.php:363
 msgid "Form page"
 msgstr ""
 
-#: includes/class-admin-list-table.php:152
+#: includes/class-admin-list-table.php:153
 msgid "From"
 msgstr ""
 
-#: includes/class-settings.php:346
+#: includes/class-settings.php:357
 msgid "General"
 msgstr ""
 
@@ -411,6 +411,10 @@ msgstr ""
 msgid "Hello %s,"
 msgstr ""
 
+#: includes/class-refunds.php:381
+msgid "How did the customer confirm it?"
+msgstr ""
+
 #: templates/emails/customer-otkaz-confirmation.php:52
 #: templates/emails/plain/customer-otkaz-confirmation.php:41
 #: templates/form-success.php:68
@@ -421,10 +425,14 @@ msgstr ""
 msgid "I hereby give notice that I withdraw from the contract for the following goods: {items}, order No. {order_number}, submitted on {date} at {time}."
 msgstr ""
 
-#: includes/class-admin.php:143
-#: includes/class-admin.php:346
+#: includes/class-admin.php:144
+#: includes/class-admin.php:353
 #: includes/class-privacy.php:109
 msgid "IP address"
+msgstr ""
+
+#: includes/class-settings.php:509
+msgid "If you mark orders as completed long after delivery (e.g. in bulk), leave out “Completed order”: customers may take a late email for a new order and submit a withdrawal by mistake."
 msgstr ""
 
 #: includes/class-emails.php:248
@@ -432,23 +440,23 @@ msgid "If you received it, the store notifications work. No action is needed."
 msgstr ""
 
 #: includes/class-admin-list-table.php:135
-#: includes/class-admin.php:212
-#: includes/class-admin.php:361
+#: includes/class-admin.php:217
+#: includes/class-admin.php:368
 #: templates/emails/parts/otkaz-details.php:49
 #: templates/emails/plain/parts/otkaz-details.php:25
 msgid "In time"
 msgstr ""
 
-#: includes/class-submission.php:594
+#: includes/class-submission.php:602
 msgid "Includes products marked as excluded from withdrawal."
 msgstr ""
 
-#: includes/class-admin.php:339
+#: includes/class-admin.php:344
 msgid "Indicative deadline"
 msgstr ""
 
 #. translators: %s: date
-#: includes/class-admin.php:730
+#: includes/class-admin.php:743
 #, php-format
 msgid "Indicative deadline: %s"
 msgstr ""
@@ -457,21 +465,21 @@ msgstr ""
 msgid "Inherit from category"
 msgstr ""
 
-#: includes/class-settings.php:416
+#: includes/class-settings.php:427
 msgid "Intro text"
 msgstr ""
 
-#: includes/class-settings.php:580
+#: includes/class-settings.php:592
 msgid "Keep records (years)"
 msgstr ""
 
-#: includes/class-admin.php:142
-#: includes/class-admin.php:345
+#: includes/class-admin.php:143
+#: includes/class-admin.php:352
 msgid "Language"
 msgstr ""
 
 #: templates/form-lookup.php:83
-#: templates/form-order.php:184
+#: templates/form-order.php:200
 msgid "Leave this field empty"
 msgstr ""
 
@@ -479,15 +487,15 @@ msgstr ""
 msgid "Liable to deteriorate or expire rapidly"
 msgstr ""
 
-#: includes/class-admin.php:257
+#: includes/class-admin.php:262
 msgid "Link from email"
 msgstr ""
 
-#: includes/class-settings.php:490
+#: includes/class-settings.php:501
 msgid "Link in order emails"
 msgstr ""
 
-#: includes/class-settings.php:288
+#: includes/class-settings.php:299
 msgid "Loads the form page twice as an anonymous visitor. Runs automatically daily and after updates."
 msgstr ""
 
@@ -495,28 +503,32 @@ msgstr ""
 msgid "Made to the consumer’s specifications or personalised"
 msgstr ""
 
-#: includes/class-refunds.php:317
+#: includes/class-refunds.php:344
 msgid "Mark as processed"
 msgstr ""
 
-#: includes/class-settings.php:508
+#: includes/class-refunds.php:384
+msgid "Mark as withdrawn by the customer"
+msgstr ""
+
+#: includes/class-settings.php:520
 msgid "Mark products in the product / variation / category edit screens. Do not mark goods that lose the right only once unsealed (hygiene, cosmetics, sealed media)."
 msgstr ""
 
-#: includes/class-settings.php:512
+#: includes/class-settings.php:524
 msgid "Mode"
 msgstr ""
 
-#: includes/class-settings.php:400
+#: includes/class-settings.php:411
 msgid "Move the order to a custom “Withdrawal requested” status after each submission."
 msgstr ""
 
-#: includes/class-admin.php:258
+#: includes/class-admin.php:263
 msgid "My account"
 msgstr ""
 
 #: includes/class-admin.php:134
-#: includes/class-admin.php:333
+#: includes/class-admin.php:338
 #: includes/class-privacy.php:93
 #: templates/emails/parts/otkaz-details.php:30
 #: templates/emails/plain/parts/otkaz-details.php:19
@@ -531,11 +543,11 @@ msgstr ""
 msgid "New withdrawal from contract"
 msgstr ""
 
-#: includes/class-admin.php:378
+#: includes/class-admin.php:385
 msgid "No"
 msgstr ""
 
-#: includes/class-refunds.php:274
+#: includes/class-refunds.php:287
 msgid "No payment to refund"
 msgstr ""
 
@@ -558,7 +570,7 @@ msgstr ""
 msgid "No right of withdrawal: %s."
 msgstr ""
 
-#: includes/class-admin.php:489
+#: includes/class-admin.php:502
 msgid "No store notification email is set. Enter at least one address and save the changes."
 msgstr ""
 
@@ -566,7 +578,7 @@ msgstr ""
 msgid "No withdrawals yet."
 msgstr ""
 
-#: includes/class-settings.php:269
+#: includes/class-settings.php:280
 msgid "Not checked"
 msgstr ""
 
@@ -574,41 +586,46 @@ msgstr ""
 msgid "Not processed"
 msgstr ""
 
-#: templates/form-order.php:178
+#: templates/form-order.php:194
 msgid "Not required. Your withdrawal is valid without a reason."
 msgstr ""
 
 #: includes/class-admin-list-table.php:137
-#: includes/class-admin.php:217
-#: includes/class-admin.php:365
+#: includes/class-admin.php:222
+#: includes/class-admin.php:372
 msgid "Not started"
+msgstr ""
+
+#: includes/class-admin.php:139
+#: includes/class-admin.php:348
+msgid "Note of the shop"
 msgstr ""
 
 #: includes/class-admin-list-table.php:65
 msgid "Number"
 msgstr ""
 
-#: includes/class-settings.php:266
+#: includes/class-settings.php:277
 msgid "OK"
 msgstr ""
 
-#: includes/class-settings.php:401
+#: includes/class-settings.php:412
 msgid "Off by default: changing the status may interfere with invoicing, ERP or courier integrations that depend on order status."
 msgstr ""
 
-#: includes/class-settings.php:458
+#: includes/class-settings.php:469
 msgid "Off by default: the law does not provide for asking a reason. Enable only after legal review."
 msgstr ""
 
-#: includes/class-submission.php:473
+#: includes/class-submission.php:481
 msgid "One of the selected products is not part of this order."
 msgstr ""
 
-#: includes/class-settings.php:528
+#: includes/class-settings.php:540
 msgid "One per line. An order item with a non-empty value for any of these meta keys (e.g. engraving text from an add-ons plugin) is treated as personalised."
 msgstr ""
 
-#: includes/class-settings.php:348
+#: includes/class-settings.php:359
 msgid "Online withdrawal function under Art. 52a of the Consumer Protection Act. The function stays available for eligible orders at all times – the 14-day deadline is shown only to you in the admin."
 msgstr ""
 
@@ -620,8 +637,8 @@ msgstr ""
 msgid "Open OtkazPro settings"
 msgstr ""
 
-#: includes/class-admin.php:410
-#: includes/class-admin.php:473
+#: includes/class-admin.php:419
+#: includes/class-admin.php:486
 msgid "Open settings"
 msgstr ""
 
@@ -634,7 +651,7 @@ msgstr ""
 msgid "Open withdrawals in the register"
 msgstr ""
 
-#: includes/class-settings.php:453
+#: includes/class-settings.php:464
 msgid "Optional “Reason” field"
 msgstr ""
 
@@ -662,24 +679,24 @@ msgstr ""
 msgid "Order #%s"
 msgstr ""
 
-#: includes/class-admin.php:330
+#: includes/class-admin.php:335
 msgid "Order ID"
 msgstr ""
 
-#: includes/class-settings.php:340
+#: includes/class-settings.php:351
 msgid "Order details / invoice"
 msgstr ""
 
-#: includes/class-admin.php:331
+#: includes/class-admin.php:336
 #: templates/form-lookup.php:64
 msgid "Order number"
 msgstr ""
 
-#: includes/class-admin.php:256
+#: includes/class-admin.php:261
 msgid "Order number + email"
 msgstr ""
 
-#: includes/class-settings.php:339
+#: includes/class-settings.php:350
 msgid "Order on-hold"
 msgstr ""
 
@@ -689,7 +706,7 @@ msgctxt "Order status"
 msgid "Withdrawal requested"
 msgstr ""
 
-#: includes/class-settings.php:381
+#: includes/class-settings.php:392
 msgid "Orders in these statuses can be withdrawn from. Do not add cancelled, refunded, failed or pending payment."
 msgstr ""
 
@@ -697,7 +714,7 @@ msgstr ""
 msgid "Other (specify)"
 msgstr ""
 
-#: includes/class-admin.php:408
+#: includes/class-admin.php:417
 msgid "OtkazPro is active. A “Withdrawal from contract” page was created – review the settings and add the link to your footer."
 msgstr ""
 
@@ -707,7 +724,7 @@ msgstr ""
 msgid "OtkazPro requires WooCommerce %s or newer to be installed and active."
 msgstr ""
 
-#: includes/class-admin.php:421
+#: includes/class-admin.php:430
 msgid "OtkazPro restored its settings, which were removed when the previous edition was deleted."
 msgstr ""
 
@@ -715,7 +732,7 @@ msgstr ""
 msgid "OtkazPro test email"
 msgstr ""
 
-#: includes/class-admin.php:417
+#: includes/class-admin.php:426
 msgid "OtkazPro took over the settings and withdrawal records of the previous edition (WPOtkaz) and deactivated it. You can now delete WPOtkaz from the Plugins screen – the data stays."
 msgstr ""
 
@@ -724,12 +741,12 @@ msgstr ""
 msgid "OtkazPro – Withdrawal Button for WooCommerce"
 msgstr ""
 
-#: includes/class-admin.php:453
-#: includes/class-admin.php:470
+#: includes/class-admin.php:466
+#: includes/class-admin.php:483
 msgid "OtkazPro:"
 msgstr ""
 
-#: includes/class-admin.php:536
+#: includes/class-admin.php:549
 msgid "OtkazPro: a page “Withdrawal from contract” already exists"
 msgstr ""
 
@@ -748,18 +765,18 @@ msgid "Overdue"
 msgstr ""
 
 #. translators: %d: number of days
-#: includes/class-refunds.php:285
+#: includes/class-refunds.php:312
 #, php-format
 msgid "Overdue by %d day"
 msgid_plural "Overdue by %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-settings.php:368
+#: includes/class-settings.php:379
 msgid "Page cache check"
 msgstr ""
 
-#: includes/class-settings.php:358
+#: includes/class-settings.php:369
 msgid "Page containing the [otkazpro] shortcode. Created automatically on activation."
 msgstr ""
 
@@ -767,7 +784,7 @@ msgstr ""
 msgid "Pages with a query string are served from cache: a customer’s order page could be shown to other visitors."
 msgstr ""
 
-#: includes/class-admin.php:242
+#: includes/class-admin.php:247
 msgid "Pending"
 msgstr ""
 
@@ -776,11 +793,11 @@ msgstr ""
 msgid "Period not started (order not completed)"
 msgstr ""
 
-#: includes/class-settings.php:523
+#: includes/class-settings.php:535
 msgid "Personalisation meta keys"
 msgstr ""
 
-#: includes/class-settings.php:564
+#: includes/class-settings.php:576
 msgid "Pill buttons"
 msgstr ""
 
@@ -790,7 +807,7 @@ msgstr ""
 msgid "Placed on %s"
 msgstr ""
 
-#: includes/class-settings.php:442
+#: includes/class-settings.php:453
 msgid "Placeholders: {items}, {order_number}, {order_date}, {date}, {time}, {name}, {email}, {site_title}."
 msgstr ""
 
@@ -798,7 +815,7 @@ msgstr ""
 msgid "Please check the following:"
 msgstr ""
 
-#: includes/class-submission.php:513
+#: includes/class-submission.php:521
 msgid "Please correct the highlighted fields."
 msgstr ""
 
@@ -806,7 +823,7 @@ msgstr ""
 msgid "Please keep this email – it is your confirmation of the withdrawal."
 msgstr ""
 
-#: includes/class-refunds.php:351
+#: includes/class-refunds.php:446
 msgid "Prepare refund"
 msgstr ""
 
@@ -815,15 +832,19 @@ msgid "Print"
 msgstr ""
 
 #: includes/class-admin-list-table.php:150
-#: includes/class-refunds.php:276
+#: includes/class-refunds.php:291
 msgid "Processed"
 msgstr ""
 
-#: includes/class-admin.php:341
+#: includes/class-admin.php:346
 msgid "Processed (UTC)"
 msgstr ""
 
-#: includes/class-settings.php:337
+#: includes/class-admin.php:347
+msgid "Processed as"
+msgstr ""
+
+#: includes/class-settings.php:348
 msgid "Processing order"
 msgstr ""
 
@@ -833,18 +854,18 @@ msgstr ""
 
 #: includes/class-admin-list-table.php:69
 #: includes/class-admin.php:137
-#: includes/class-admin.php:335
+#: includes/class-admin.php:340
 #: includes/class-privacy.php:101
 #: templates/emails/parts/otkaz-details.php:68
 msgid "Products"
 msgstr ""
 
-#: includes/class-settings.php:506
-#: templates/form-order.php:153
+#: includes/class-settings.php:518
+#: templates/form-order.php:169
 msgid "Products without right of withdrawal"
 msgstr ""
 
-#: templates/form-order.php:131
+#: templates/form-order.php:147
 msgid "Products you are withdrawing from"
 msgstr ""
 
@@ -871,11 +892,11 @@ msgstr ""
 msgid "Reason"
 msgstr ""
 
-#: includes/class-admin.php:140
-#: includes/class-admin.php:343
+#: includes/class-admin.php:141
+#: includes/class-admin.php:350
 #: templates/emails/parts/otkaz-details.php:62
 #: templates/emails/plain/parts/otkaz-details.php:33
-#: templates/form-order.php:177
+#: templates/form-order.php:193
 msgid "Reason (optional)"
 msgstr ""
 
@@ -895,20 +916,20 @@ msgstr ""
 msgid "Refund"
 msgstr ""
 
-#: includes/class-admin.php:340
+#: includes/class-admin.php:345
 #: templates/emails/admin-refund-reminder.php:28
 #: templates/emails/plain/admin-refund-reminder.php:27
 msgid "Refund due by"
 msgstr ""
 
 #. translators: %s: date
-#: includes/class-admin.php:176
-#: includes/class-refunds.php:295
+#: includes/class-admin.php:181
+#: includes/class-refunds.php:322
 #, php-format
 msgid "Refund due by %s"
 msgstr ""
 
-#: includes/class-refunds.php:289
+#: includes/class-refunds.php:316
 msgid "Refund due today"
 msgstr ""
 
@@ -916,7 +937,7 @@ msgstr ""
 msgid "Refund the payments received, including standard delivery costs, without undue delay and not later than 14 days from today. You may withhold the refund until you have received the goods back or proof of sending."
 msgstr ""
 
-#: includes/class-refunds.php:272
+#: includes/class-refunds.php:285
 msgid "Refunded"
 msgstr ""
 
@@ -924,15 +945,15 @@ msgstr ""
 msgid "Refunds are marked as processed automatically when you create a refund in the order. If a withdrawal needs no refund, use “Mark as processed” in WooCommerce → Withdrawals."
 msgstr ""
 
-#: includes/class-refunds.php:317
+#: includes/class-refunds.php:344
 msgid "Reopen"
 msgstr ""
 
-#: includes/class-admin.php:280
+#: includes/class-admin.php:285
 msgid "Resend"
 msgstr ""
 
-#: includes/class-settings.php:445
+#: includes/class-settings.php:456
 msgid "Return instructions"
 msgstr ""
 
@@ -943,7 +964,7 @@ msgstr ""
 msgid "Right of withdrawal"
 msgstr ""
 
-#: includes/class-settings.php:563
+#: includes/class-settings.php:575
 msgid "Rounded (8px)"
 msgstr ""
 
@@ -959,7 +980,7 @@ msgstr ""
 msgid "Select & confirm"
 msgstr ""
 
-#: templates/form-order.php:138
+#: templates/form-order.php:154
 msgid "Select all"
 msgstr ""
 
@@ -967,7 +988,7 @@ msgstr ""
 msgid "Select at least one product to continue."
 msgstr ""
 
-#: includes/class-submission.php:510
+#: includes/class-submission.php:518
 msgid "Select at least one product."
 msgstr ""
 
@@ -977,15 +998,15 @@ msgstr ""
 msgid "Selected: %1$s products, %2$s pcs."
 msgstr ""
 
-#: includes/class-admin.php:280
+#: includes/class-admin.php:285
 msgid "Send again"
 msgstr ""
 
-#: includes/class-admin.php:350
+#: includes/class-admin.php:357
 msgid "Send attempts"
 msgstr ""
 
-#: includes/class-settings.php:306
+#: includes/class-settings.php:317
 msgid "Send test email"
 msgstr ""
 
@@ -993,12 +1014,12 @@ msgstr ""
 msgid "Sending…"
 msgstr ""
 
-#: includes/class-settings.php:307
+#: includes/class-settings.php:318
 msgid "Sends a test email to the store notification email(s) above. Save the changes first if you edited them."
 msgstr ""
 
 #: includes/class-admin-list-table.php:142
-#: includes/class-admin.php:240
+#: includes/class-admin.php:245
 msgid "Sent"
 msgstr ""
 
@@ -1019,44 +1040,44 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/class-settings.php:561
+#: includes/class-settings.php:573
 msgid "Sharp (0)"
 msgstr ""
 
-#: includes/class-settings.php:457
+#: includes/class-settings.php:468
 msgid "Show an optional free-text reason field (never required)."
 msgstr ""
 
-#: includes/class-settings.php:535
+#: includes/class-settings.php:547
 msgid "Show “No right of withdrawal” on the product page and next to the item in cart / checkout."
 msgstr ""
 
-#: includes/class-settings.php:562
+#: includes/class-settings.php:574
 msgid "Slight (4px)"
 msgstr ""
 
-#: includes/class-settings.php:517
+#: includes/class-settings.php:529
 msgid "Soft – selectable with a warning, flagged for you"
 msgstr ""
 
-#: includes/class-admin.php:141
-#: includes/class-admin.php:344
+#: includes/class-admin.php:142
+#: includes/class-admin.php:351
 msgid "Source"
 msgstr ""
 
-#: includes/class-settings.php:423
+#: includes/class-settings.php:434
 msgid "Start button"
 msgstr ""
 
 #: includes/class-admin.php:131
-#: includes/class-admin.php:327
+#: includes/class-admin.php:332
 #: includes/class-privacy.php:81
 #: templates/emails/parts/otkaz-details.php:23
 #: templates/emails/plain/parts/otkaz-details.php:16
 msgid "Statement number"
 msgstr ""
 
-#: includes/class-settings.php:437
+#: includes/class-settings.php:448
 msgid "Statement template"
 msgstr ""
 
@@ -1066,38 +1087,38 @@ msgstr ""
 msgid "Step %1$d of %2$d:"
 msgstr ""
 
-#: includes/class-admin.php:146
-#: includes/class-admin.php:351
+#: includes/class-admin.php:147
+#: includes/class-admin.php:358
 msgid "Store notification"
 msgstr ""
 
-#: includes/class-settings.php:477
+#: includes/class-settings.php:488
 msgid "Store notification email(s)"
 msgstr ""
 
-#: includes/class-settings.php:531
+#: includes/class-settings.php:543
 msgid "Storefront label"
 msgstr ""
 
-#: includes/class-settings.php:518
+#: includes/class-settings.php:530
 msgid "Strict – cannot be selected"
 msgstr ""
 
 #. translators: %s: link to WooCommerce emails settings
-#: includes/class-settings.php:471
+#: includes/class-settings.php:482
 #, php-format
 msgid "Subjects, headings and design of the two emails are edited in %s."
 msgstr ""
 
-#: includes/class-admin.php:329
+#: includes/class-admin.php:334
 msgid "Submitted (UTC)"
 msgstr ""
 
-#: includes/class-admin.php:328
+#: includes/class-admin.php:333
 msgid "Submitted (local)"
 msgstr ""
 
-#: includes/class-submission.php:597
+#: includes/class-submission.php:605
 msgid "Submitted after the indicative deadline."
 msgstr ""
 
@@ -1110,25 +1131,25 @@ msgstr ""
 msgid "Submitted on"
 msgstr ""
 
-#: includes/class-settings.php:485
+#: includes/class-settings.php:496
 msgid "Test email"
 msgstr ""
 
 #. translators: %s: email address(es)
-#: includes/class-admin.php:492
+#: includes/class-admin.php:505
 #, php-format
 msgid "Test email sent to %s. If it does not arrive within a few minutes, check the spam folder and your SMTP settings."
 msgstr ""
 
-#: includes/class-admin.php:139
-#: includes/class-admin.php:342
+#: includes/class-admin.php:140
+#: includes/class-admin.php:349
 #: includes/class-privacy.php:105
 #: templates/emails/parts/otkaz-details.php:104
 #: templates/emails/plain/parts/otkaz-details.php:48
 msgid "Text of the statement"
 msgstr ""
 
-#: includes/class-settings.php:410
+#: includes/class-settings.php:421
 msgid "Texts"
 msgstr ""
 
@@ -1145,19 +1166,23 @@ msgstr ""
 msgid "The confirmation email to the customer could not be sent. Use “Resend” in WooCommerce → Withdrawals."
 msgstr ""
 
-#: includes/class-admin.php:427
+#: includes/class-admin.php:436
 msgid "The confirmation was sent to the customer."
 msgstr ""
 
-#: includes/class-admin.php:439
+#: includes/class-refunds.php:359
+msgid "The customer says the withdrawal was a mistake and keeps the goods."
+msgstr ""
+
+#: includes/class-admin.php:452
 msgid "The email could not be sent. Check your SMTP settings and WooCommerce → Status → Logs (source “otkazpro”)."
 msgstr ""
 
-#: includes/class-admin.php:554
+#: includes/class-admin.php:567
 msgid "The existing content is kept. If the page contains an old returns form (Contact Form 7, WPForms, Forminator), remove it afterwards so customers see only one form. A complaints form stays separate."
 msgstr ""
 
-#: includes/class-settings.php:546
+#: includes/class-settings.php:558
 msgid "The form inherits the theme font. The accent colour is used only for primary buttons, focus rings, checkboxes, links and the active step; button text colour is chosen automatically for contrast."
 msgstr ""
 
@@ -1187,21 +1212,21 @@ msgstr ""
 msgid "The name is too long."
 msgstr ""
 
-#: includes/class-submission.php:457
+#: includes/class-submission.php:465
 msgid "The order could not be found."
 msgstr ""
 
-#: includes/class-admin.php:217
+#: includes/class-admin.php:222
 msgid "The order was not completed when the statement was submitted."
 msgstr ""
 
 #. translators: 1: page title with link, 2: page status
-#: includes/class-admin.php:542
+#: includes/class-admin.php:555
 #, php-format
 msgid "The page %1$s (%2$s) uses the address that OtkazPro needs, so no new page was created and nothing was changed. Choose how to continue:"
 msgstr ""
 
-#: includes/class-admin.php:435
+#: includes/class-admin.php:444
 msgid "The page could not be updated. Add [otkazpro] to the page manually and select it in the settings."
 msgstr ""
 
@@ -1213,7 +1238,7 @@ msgstr ""
 msgid "The page was open for too long. Please submit the form again."
 msgstr ""
 
-#: includes/class-admin.php:159
+#: includes/class-admin.php:160
 msgid "The plugin does not cancel the order, refund the payment or restock automatically. “Prepare refund” opens the order with the WooCommerce refund form filled in – check the amount (on a full withdrawal also the standard delivery cost) and confirm the refund there. The withdrawal is then marked as processed automatically."
 msgstr ""
 
@@ -1223,12 +1248,16 @@ msgstr ""
 msgid "The products in this order are not subject to the right of withdrawal (see the reasons below). If you think this is a mistake, please contact us at %s."
 msgstr ""
 
+#: includes/class-refunds.php:375
+msgid "The statement has already ended the contract, so ask the customer to confirm in writing (e.g. by email) that they keep the goods, and keep that confirmation."
+msgstr ""
+
 #: templates/emails/admin-new-otkaz.php:31
 #: templates/emails/plain/admin-new-otkaz.php:27
 msgid "The statement includes products marked as having no right of withdrawal. Review the request and reply to the customer."
 msgstr ""
 
-#: includes/class-admin.php:494
+#: includes/class-admin.php:507
 msgid "The test email could not be sent. Check your SMTP settings."
 msgstr ""
 
@@ -1236,7 +1265,7 @@ msgstr ""
 msgid "The withdrawal form page is cached or could not be checked"
 msgstr ""
 
-#: includes/class-admin.php:471
+#: includes/class-admin.php:484
 msgid "The withdrawal form page is missing, not published or no longer contains the form. Customers are sent to a fallback page so the function keeps working – select a page with [otkazpro] in the settings."
 msgstr ""
 
@@ -1244,12 +1273,16 @@ msgstr ""
 msgid "The withdrawal form page is not cached"
 msgstr ""
 
-#: includes/class-admin.php:433
+#: includes/class-admin.php:442
 msgid "The withdrawal form page is set up. Check it and add the link to your footer."
 msgstr ""
 
+#: includes/class-admin.php:448
+msgid "The withdrawal was closed as withdrawn by the customer. The note was added to the order."
+msgstr ""
+
 #. translators: %s: link to WooCommerce emails settings
-#: includes/class-settings.php:314
+#: includes/class-settings.php:325
 #, php-format
 msgid "The “New withdrawal” email is disabled in %s. The store is not notified about new withdrawals."
 msgstr ""
@@ -1274,7 +1307,7 @@ msgstr ""
 msgid "This product is marked as having no right of withdrawal (%s). You can still select it – the store will review your request."
 msgstr ""
 
-#: includes/class-admin-list-table.php:154
+#: includes/class-admin-list-table.php:155
 msgid "To"
 msgstr ""
 
@@ -1282,20 +1315,24 @@ msgstr ""
 msgid "Too many unsuccessful attempts. Please try again in 15 minutes or contact us."
 msgstr ""
 
-#: includes/class-admin.php:336
+#: includes/class-admin.php:341
 msgid "Total quantity"
 msgstr ""
 
-#: includes/class-admin.php:550
+#: includes/class-admin.php:563
 msgid "Use this page – add the form at the end"
 msgstr ""
 
-#: includes/class-settings.php:393
+#: includes/class-refunds.php:374
+msgid "Use this when the customer tells you that the withdrawal was a mistake and keeps the goods. The withdrawal is closed without a refund, no refund reminder is sent and the note is added to the order."
+msgstr ""
+
+#: includes/class-settings.php:404
 msgid "Used only for the admin “in time / late” indicator (counted from the completed date). The form never closes automatically."
 msgstr ""
 
-#: includes/class-admin.php:144
-#: includes/class-admin.php:347
+#: includes/class-admin.php:145
+#: includes/class-admin.php:354
 #: includes/class-privacy.php:113
 msgid "User agent"
 msgstr ""
@@ -1325,20 +1362,26 @@ msgstr ""
 msgid "We have sent a confirmation to <strong>%s</strong>. Please keep it."
 msgstr ""
 
-#: templates/form-order.php:125
+#: templates/form-order.php:141
 msgid "We will send the confirmation of your withdrawal here."
 msgstr ""
 
-#: includes/class-privacy.php:192
+#: includes/class-privacy.php:193
 msgid "When you withdraw from a contract through our online form, we process your name, email address, order number, the selected products, the date and time of submission, your IP address and browser user agent. We use this data to process your withdrawal, to send you a confirmation on a durable medium and as evidence of the submission (legal obligation and legitimate interest, Art. 6(1)(c) and (f) GDPR)."
 msgstr ""
 
-#: includes/class-settings.php:450
+#: includes/class-settings.php:461
 msgid "Where and how to return the goods. Shown on the success screen and in the confirmation email. Basic HTML allowed."
 msgstr ""
 
-#: includes/class-settings.php:412
+#: includes/class-settings.php:423
 msgid "With WPML / Polylang these texts can be translated in String Translation (domain “otkazpro”). Keep the legally required wording of the two buttons."
+msgstr ""
+
+#. translators: %s: store email
+#: templates/form-order.php:108
+#, php-format
+msgid "With this form you withdraw from the purchase of the selected products: you return them and the amount you paid is refunded. If you have a question about your order instead, contact us at %s."
 msgstr ""
 
 #. translators: %s: order number
@@ -1351,28 +1394,34 @@ msgstr ""
 msgid "Withdraw from the contract here"
 msgstr ""
 
-#: includes/class-admin.php:647
-#: includes/class-admin.php:651
-#: includes/class-admin.php:683
-#: includes/class-settings.php:182
+#: includes/class-admin.php:660
+#: includes/class-admin.php:664
+#: includes/class-admin.php:696
+#: includes/class-settings.php:193
 #: templates/emails/admin-refund-reminder.php:26
 msgid "Withdrawal"
 msgstr ""
 
 #. translators: 1: statement number, 2: refund ID
-#: includes/class-refunds.php:89
+#: includes/class-refunds.php:90
 #, php-format
 msgid "Withdrawal %1$s marked as processed (refund #%2$d)."
 msgstr ""
 
+#. translators: 1: statement number, 2: note of the shop
+#: includes/class-refunds.php:408
+#, php-format
+msgid "Withdrawal %1$s marked as withdrawn by the customer, no refund. Note: %2$s"
+msgstr ""
+
 #. translators: 1: statement number, 2: date
-#: includes/class-refunds.php:134
+#: includes/class-refunds.php:144
 #, php-format
 msgid "Withdrawal %1$s reopened: a payment has been received for the order. Refund due by %2$s."
 msgstr ""
 
 #. translators: 1: statement number, 2: items
-#: includes/class-submission.php:589
+#: includes/class-submission.php:597
 #, php-format
 msgid "Withdrawal %1$s submitted for: %2$s."
 msgstr ""
@@ -1384,31 +1433,31 @@ msgid "Withdrawal %1$s submitted on %2$s"
 msgstr ""
 
 #. translators: %s: statement number
-#: includes/class-admin.php:150
-#: includes/class-refunds.php:350
+#: includes/class-admin.php:151
+#: includes/class-refunds.php:445
 #, php-format
 msgid "Withdrawal %s"
 msgstr ""
 
 #. translators: %s: statement number
-#: includes/class-refunds.php:373
+#: includes/class-refunds.php:468
 #, php-format
 msgid "Withdrawal %s marked as processed."
 msgstr ""
 
 #. translators: %s: statement number
-#: includes/class-refunds.php:128
+#: includes/class-refunds.php:138
 #, php-format
 msgid "Withdrawal %s marked as processed: no payment has been received for the order, so there is nothing to refund."
 msgstr ""
 
 #. translators: %s: statement number
-#: includes/class-refunds.php:375
+#: includes/class-refunds.php:470
 #, php-format
 msgid "Withdrawal %s reopened."
 msgstr ""
 
-#: templates/form-order.php:164
+#: templates/form-order.php:180
 msgid "Withdrawal already submitted"
 msgstr ""
 
@@ -1417,15 +1466,15 @@ msgid "Withdrawal confirmation"
 msgstr ""
 
 #. translators: 1: statement number, 2: email
-#: includes/class-admin.php:298
+#: includes/class-admin.php:303
 #, php-format
 msgid "Withdrawal confirmation %1$s resent to %2$s."
 msgstr ""
 
 #: includes/class-account.php:65
-#: includes/class-admin.php:706
+#: includes/class-admin.php:719
 #: includes/class-form.php:283
-#: includes/class-install.php:264
+#: includes/class-install.php:268
 msgid "Withdrawal from contract"
 msgstr ""
 
@@ -1433,16 +1482,16 @@ msgstr ""
 msgid "Withdrawal not found."
 msgstr ""
 
-#: includes/class-settings.php:384
+#: includes/class-settings.php:395
 msgid "Withdrawal period (days)"
 msgstr ""
 
-#: includes/class-settings.php:589
+#: includes/class-settings.php:601
 msgid "Withdrawal records (incl. IP and user agent as evidence) older than this are deleted automatically. 0 = keep forever."
 msgstr ""
 
 #. translators: %d: years
-#: includes/class-privacy.php:195
+#: includes/class-privacy.php:196
 #, php-format
 msgid "Withdrawal records are kept for %d years and then deleted automatically."
 msgstr ""
@@ -1460,7 +1509,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: years
-#: includes/class-privacy.php:177
+#: includes/class-privacy.php:178
 #, php-format
 msgid "Withdrawal statements are retained as evidence of a legal act for the configured retention period (%d years) and then deleted automatically."
 msgstr ""
@@ -1472,7 +1521,7 @@ msgid "Withdrawal submitted on %2$s for %1$d pcs. (%3$s)"
 msgstr ""
 
 #. translators: %d: count
-#: includes/class-admin.php:682
+#: includes/class-admin.php:695
 #, php-format
 msgid "Withdrawal ×%d"
 msgstr ""
@@ -1493,12 +1542,26 @@ msgstr ""
 msgid "Withdrawals waiting for a refund"
 msgstr ""
 
-#: includes/class-settings.php:315
-#: includes/class-settings.php:472
+#: includes/class-admin-list-table.php:151
+#: includes/class-refunds.php:289
+#: includes/class-refunds.php:373
+msgid "Withdrawn by the customer"
+msgstr ""
+
+#: includes/class-refunds.php:359
+msgid "Withdrawn by the customer…"
+msgstr ""
+
+#: includes/class-settings.php:326
+#: includes/class-settings.php:483
 msgid "WooCommerce → Settings → Emails"
 msgstr ""
 
-#: includes/class-admin.php:378
+#: includes/class-admin.php:450
+msgid "Write how the customer confirmed it. A withdrawal that is already processed cannot be marked again – reopen it first."
+msgstr ""
+
+#: includes/class-admin.php:385
 msgid "Yes"
 msgstr ""
 
@@ -1514,9 +1577,9 @@ msgstr ""
 msgid "You can withdraw from the contract within 14 days of receiving the goods, without giving a reason:"
 msgstr ""
 
-#: includes/class-admin.php:290
-#: includes/class-admin.php:312
-#: includes/class-admin.php:565
+#: includes/class-admin.php:295
+#: includes/class-admin.php:317
+#: includes/class-admin.php:578
 #: includes/class-cache-check.php:334
 #: includes/class-emails.php:224
 msgid "You do not have permission to do this."
@@ -1534,7 +1597,7 @@ msgstr ""
 msgid "You will find it in the order confirmation email, e.g. 12345."
 msgstr ""
 
-#: templates/form-order.php:106
+#: templates/form-order.php:122
 msgid "Your details"
 msgstr ""
 
@@ -1542,7 +1605,7 @@ msgstr ""
 msgid "Your orders"
 msgstr ""
 
-#: includes/class-submission.php:571
+#: includes/class-submission.php:579
 msgid "Your withdrawal could not be saved due to a technical error. Please try again or contact us by email."
 msgstr ""
 
@@ -1580,6 +1643,10 @@ msgstr ""
 msgid "a page cache (plugin, hosting or CDN)"
 msgstr ""
 
+#: includes/class-refunds.php:382
+msgid "e.g. Email from the customer on 15.12: the withdrawal was a mistake, keeps the goods."
+msgstr ""
+
 #. translators: %s: deadline date
 #: templates/emails/parts/otkaz-details.php:57
 #, php-format
@@ -1587,22 +1654,22 @@ msgid "indicative deadline %s"
 msgstr ""
 
 #. translators: %d: max quantity
-#: includes/class-admin.php:194
+#: includes/class-admin.php:199
 #: templates/parts/item.php:123
 #, php-format
 msgid "of %d"
 msgstr ""
 
 #. translators: %s: product name
-#: includes/class-submission.php:481
+#: includes/class-submission.php:489
 #, php-format
 msgid "“%s” is not eligible for withdrawal."
 msgstr ""
 
-#: includes/class-admin.php:732
+#: includes/class-admin.php:745
 msgid "“Prepare refund” fills in the WooCommerce refund form of this order; check the amount and confirm it. The plugin never refunds or restocks by itself."
 msgstr ""
 
-#: includes/class-settings.php:396
+#: includes/class-settings.php:407
 msgid "“Withdrawal requested” status"
 msgstr ""

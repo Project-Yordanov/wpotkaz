@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Install {
 
-	const DB_VERSION        = '1.2.0';
+	const DB_VERSION        = '1.3.0';
 	const DB_VERSION_OPTION = 'py_otkaz_db_version';
 	const CRON_HOOK         = 'py_otkaz_daily_cleanup';
 	const PAGE_SLUG         = 'otkaz-ot-dogovor';
@@ -153,6 +153,9 @@ class Install {
 		if ( '' !== $from && version_compare( $from, '1.2.0', '<' ) ) {
 			Refunds::migrate_unpaid();
 		}
+		if ( '' !== $from && version_compare( $from, '1.3.0', '<' ) ) {
+			Settings::keep_old_email_link_default();
+		}
 		update_option( self::DB_VERSION_OPTION, self::DB_VERSION, false );
 	}
 
@@ -209,6 +212,7 @@ class Install {
   admin_email_status varchar(20) NOT NULL DEFAULT 'pending',
   processed_gmt datetime NULL DEFAULT NULL,
   processed_by varchar(20) NOT NULL DEFAULT '',
+  processed_note text NULL,
   reminder_sent_gmt datetime NULL DEFAULT NULL,
   created_local datetime NOT NULL,
   created_gmt datetime NOT NULL,

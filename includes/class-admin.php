@@ -136,6 +136,7 @@ class Admin {
 			__( 'Deadline', 'otkazpro' )           => self::deadline_badge( $s ) . ( $s->deadline_gmt ? ' ' . esc_html( Util::format_gmt( $s->deadline_gmt, 'date' ) ) : '' ),
 			__( 'Products', 'otkazpro' )           => self::items_html( $s ),
 			__( 'Refund', 'otkazpro' )             => self::refund_html( $s, $order ),
+			__( 'Note of the shop', 'otkazpro' )   => '' !== $s->processed_note ? nl2br( esc_html( $s->processed_note ) ) : '—',
 			__( 'Text of the statement', 'otkazpro' ) => '<blockquote>' . esc_html( $s->statement ) . '</blockquote>',
 			__( 'Reason (optional)', 'otkazpro' )  => '' !== $s->reason ? nl2br( esc_html( $s->reason ) ) : '—',
 			__( 'Source', 'otkazpro' )             => esc_html( self::source_label( $s->source ) ),
@@ -157,6 +158,7 @@ class Admin {
 				</tbody>
 			</table>
 			<p class="description" style="max-width:960px"><?php esc_html_e( 'The plugin does not cancel the order, refund the payment or restock automatically. “Prepare refund” opens the order with the WooCommerce refund form filled in – check the amount (on a full withdrawal also the standard delivery cost) and confirm the refund there. The withdrawal is then marked as processed automatically.', 'otkazpro' ); ?></p>
+			<?php Refunds::withdrawn_form( $s ); ?>
 		</div>
 		<?php
 	}
@@ -171,11 +173,14 @@ class Admin {
 	public static function refund_html( $s, $order = null ) {
 		if ( $s->processed_gmt ) {
 			$out = Refunds::badge( $s ) . ' ' . esc_html( Util::format_gmt( $s->processed_gmt, 'datetime' ) );
+			if ( '' !== $s->processed_note ) {
+				$out .= '<br /><span class="description">' . esc_html( $s->processed_note ) . '</span>';
+			}
 		} else {
 			/* translators: %s: date */
 			$out = Refunds::badge( $s ) . ' ' . esc_html( sprintf( __( 'Refund due by %s', 'otkazpro' ), wp_date( get_option( 'date_format' ), $s->refund_due() ) ) );
 		}
-		$actions = ( $s->processed_gmt ? '' : Refunds::prepare_button( $s, $order ) . ' ' ) . Refunds::processed_button( $s );
+		$actions = ( $s->processed_gmt ? '' : Refunds::prepare_button( $s, $order ) . ' ' . Refunds::withdrawn_button( $s ) . ' ' ) . Refunds::processed_button( $s );
 		return $out . '<p class="otkazpro-actions">' . $actions . '</p>';
 	}
 
@@ -339,6 +344,8 @@ class Admin {
 			__( 'Indicative deadline', 'otkazpro' ),
 			__( 'Refund due by', 'otkazpro' ),
 			__( 'Processed (UTC)', 'otkazpro' ),
+			__( 'Processed as', 'otkazpro' ),
+			__( 'Note of the shop', 'otkazpro' ),
 			__( 'Text of the statement', 'otkazpro' ),
 			__( 'Reason (optional)', 'otkazpro' ),
 			__( 'Source', 'otkazpro' ),
@@ -380,6 +387,8 @@ class Admin {
 				$s->deadline_gmt ? Util::format_gmt( $s->deadline_gmt, 'Y-m-d' ) : '',
 				wp_date( 'Y-m-d', $s->refund_due() ),
 				(string) $s->processed_gmt,
+				Refunds::processed_label( $s ),
+				$s->processed_note,
 				$s->statement,
 				$s->reason,
 				self::source_label( $s->source ),
@@ -435,6 +444,10 @@ class Admin {
 			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'The page could not be updated. Add [otkazpro] to the page manually and select it in the settings.', 'otkazpro' ) . '</p></div>';
 		} elseif ( 'test_email' === $msg ) {
 			self::test_email_notice();
+		} elseif ( 'withdrawn' === $msg ) {
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'The withdrawal was closed as withdrawn by the customer. The note was added to the order.', 'otkazpro' ) . '</p></div>';
+		} elseif ( 'withdrawn_failed' === $msg ) {
+			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'Write how the customer confirmed it. A withdrawal that is already processed cannot be marked again – reopen it first.', 'otkazpro' ) . '</p></div>';
 		} elseif ( 'resend_failed' === $msg ) {
 			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'The email could not be sent. Check your SMTP settings and WooCommerce → Status → Logs (source “otkazpro”).', 'otkazpro' ) . '</p></div>';
 		}

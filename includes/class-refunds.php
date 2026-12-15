@@ -28,6 +28,7 @@ class Refunds {
 
 		if ( is_admin() ) {
 			add_action( 'admin_post_otkazpro_processed', array( __CLASS__, 'handle_processed' ) );
+			add_action( 'admin_post_otkazpro_withdrawn', array( __CLASS__, 'handle_withdrawn' ) );
 			add_action( 'admin_enqueue_scripts', array( __CLASS__, 'order_screen_script' ) );
 		}
 	}
@@ -269,6 +270,29 @@ class Refunds {
 	 * ------------------------------------------------------------------ */
 
 	/**
+	 * How a processed statement was closed: "Refunded", "No payment to refund",
+	 * "Withdrawn by the customer" or "Processed" ('' while open).
+	 *
+	 * @param Submission $s Submission.
+	 * @return string
+	 */
+	public static function processed_label( $s ) {
+		if ( ! $s->processed_gmt ) {
+			return '';
+		}
+		switch ( $s->processed_by ) {
+			case 'refund':
+				return __( 'Refunded', 'otkazpro' );
+			case 'unpaid':
+				return __( 'No payment to refund', 'otkazpro' );
+			case 'withdrawn':
+				return __( 'Withdrawn by the customer', 'otkazpro' );
+			default:
+				return __( 'Processed', 'otkazpro' );
+		}
+	}
+
+	/**
 	 * Refund state badge: "Refunded", "Processed", "N days left" or "Overdue by N days".
 	 *
 	 * @param Submission $s Submission.
@@ -277,14 +301,8 @@ class Refunds {
 	public static function badge( $s ) {
 		$state = $s->refund_state();
 		if ( 'processed' === $state ) {
-			if ( 'refund' === $s->processed_by ) {
-				$label = __( 'Refunded', 'otkazpro' );
-			} elseif ( 'unpaid' === $s->processed_by ) {
-				$label = __( 'No payment to refund', 'otkazpro' );
-			} else {
-				$label = __( 'Processed', 'otkazpro' );
-			}
-			return '<mark class="otkazpro-badge otkazpro-badge--ok" title="' . esc_attr( Util::format_gmt( $s->processed_gmt, 'datetime' ) ) . '">' . esc_html( $label ) . '</mark>';
+			$title = Util::format_gmt( $s->processed_gmt, 'datetime' ) . ( '' !== $s->processed_note ? ' – ' . $s->processed_note : '' );
+			return '<mark class="otkazpro-badge otkazpro-badge--ok" title="' . esc_attr( $title ) . '">' . esc_html( self::processed_label( $s ) ) . '</mark>';
 		}
 		$days = $s->refund_days_left();
 		$due  = wp_date( get_option( 'date_format' ), $s->refund_due() );
@@ -325,6 +343,74 @@ class Refunds {
 		);
 		$label = $s->processed_gmt ? __( 'Reopen', 'otkazpro' ) : __( 'Mark as processed', 'otkazpro' );
 		return '<a class="button button-small" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>';
+	}
+
+	/**
+	 * "Withdrawn by the customer…" button: opens the statement view with the form for the note.
+	 *
+	 * @param Submission $s Submission.
+	 * @return string '' when the statement is processed.
+	 */
+	public static function withdrawn_button( $s ) {
+		if ( $s->processed_gmt ) {
+			return '';
+		}
+		$url = Admin::url( array( 'view' => $s->id ) ) . '#otkazpro-withdrawn';
+		return '<a class="button button-small" href="' . esc_url( $url ) . '" title="' . esc_attr__( 'The customer says the withdrawal was a mistake and keeps the goods.', 'otkazpro' ) . '">' . esc_html__( 'Withdrawn by the customer…', 'otkazpro' ) . '</a>';
+	}
+
+	/**
+	 * Form on the statement view: close the statement as withdrawn by the customer, with a note.
+	 *
+	 * @param Submission $s Submission.
+	 */
+	public static function withdrawn_form( $s ) {
+		if ( $s->processed_gmt ) {
+			return;
+		}
+		?>
+		<div class="otkazpro-withdrawn" id="otkazpro-withdrawn" style="max-width:960px;margin:24px 0 0">
+			<h2><?php esc_html_e( 'Withdrawn by the customer', 'otkazpro' ); ?></h2>
+			<p><?php esc_html_e( 'Use this when the customer tells you that the withdrawal was a mistake and keeps the goods. The withdrawal is closed without a refund, no refund reminder is sent and the note is added to the order.', 'otkazpro' ); ?></p>
+			<p><?php esc_html_e( 'The statement has already ended the contract, so ask the customer to confirm in writing (e.g. by email) that they keep the goods, and keep that confirmation.', 'otkazpro' ); ?></p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="otkazpro_withdrawn" />
+				<input type="hidden" name="id" value="<?php echo (int) $s->id; ?>" />
+				<?php wp_nonce_field( 'py_otkaz_withdrawn_' . $s->id ); ?>
+				<p>
+					<label for="otkazpro_note"><strong><?php esc_html_e( 'How did the customer confirm it?', 'otkazpro' ); ?></strong></label><br />
+					<textarea id="otkazpro_note" name="otkazpro_note" rows="3" maxlength="1000" required style="width:100%;max-width:600px" placeholder="<?php esc_attr_e( 'e.g. Email from the customer on 15.12: the withdrawal was a mistake, keeps the goods.', 'otkazpro' ); ?>"></textarea>
+				</p>
+				<p><button type="submit" class="button button-primary"><?php esc_html_e( 'Mark as withdrawn by the customer', 'otkazpro' ); ?></button></p>
+			</form>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Handle "Mark as withdrawn by the customer".
+	 */
+	public static function handle_withdrawn() {
+		$id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
+		check_admin_referer( 'py_otkaz_withdrawn_' . $id );
+		if ( ! current_user_can( Admin::cap() ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'otkazpro' ) );
+		}
+		$note = isset( $_POST['otkazpro_note'] ) ? trim( sanitize_textarea_field( wp_unslash( $_POST['otkazpro_note'] ) ) ) : '';
+		$note = function_exists( 'mb_substr' ) ? mb_substr( $note, 0, 1000 ) : substr( $note, 0, 1000 );
+		$s    = Submission::get( $id );
+		$msg  = 'withdrawn_failed';
+		if ( $s && '' !== $note && ! $s->processed_gmt ) {
+			$s->set_processed( 'withdrawn', $note );
+			$order = Verifier::get_order( $s->order_id );
+			if ( $order ) {
+				/* translators: 1: statement number, 2: note of the shop */
+				$order->add_order_note( sprintf( __( 'Withdrawal %1$s marked as withdrawn by the customer, no refund. Note: %2$s', 'otkazpro' ), $s->number, $note ), false, true );
+			}
+			$msg = 'withdrawn';
+		}
+		wp_safe_redirect( add_query_arg( 'otkazpro_msg', $msg, Admin::url( array( 'view' => $id ) ) ) );
+		exit;
 	}
 
 	/**

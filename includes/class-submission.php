@@ -58,8 +58,10 @@ class Submission {
 	public $admin_email_status = 'pending';
 	/** @var string|null */
 	public $processed_gmt = null;
-	/** @var string refund|manual */
+	/** @var string refund|manual|unpaid|withdrawn */
 	public $processed_by = '';
+	/** @var string Note of the shop (e.g. how the customer confirmed that the withdrawal was a mistake). */
+	public $processed_note = '';
 	/** @var string|null */
 	public $reminder_sent_gmt = null;
 	/** @var string */
@@ -90,6 +92,7 @@ class Submission {
 		$items              = is_string( $s->items ) ? json_decode( $s->items, true ) : $s->items;
 		$s->items           = is_array( $items ) ? $items : array();
 		$s->reason          = (string) $s->reason;
+		$s->processed_note  = (string) $s->processed_note;
 		return $s;
 	}
 
@@ -131,7 +134,7 @@ class Submission {
 	/**
 	 * Query submissions.
 	 *
-	 * @param array $args search, order_id, email, deadline (in|late|open), email_status, refund (open|overdue|processed), date_from, date_to (Y-m-d), per_page, page, orderby, order.
+	 * @param array $args search, order_id, email, deadline (in|late|open), email_status, refund (open|overdue|processed|withdrawn), date_from, date_to (Y-m-d), per_page, page, orderby, order.
 	 * @return array ['items' => Submission[], 'total' => int]
 	 */
 	public static function query( $args = array() ) {
@@ -187,6 +190,8 @@ class Submission {
 		}
 		if ( 'processed' === $args['refund'] ) {
 			$where[] = 'processed_gmt IS NOT NULL';
+		} elseif ( 'withdrawn' === $args['refund'] ) {
+			$where[] = "processed_gmt IS NOT NULL AND processed_by = 'withdrawn'";
 		} elseif ( 'open' === $args['refund'] ) {
 			$where[] = 'processed_gmt IS NULL';
 		} elseif ( 'overdue' === $args['refund'] ) {
@@ -240,17 +245,20 @@ class Submission {
 	/**
 	 * Mark as processed (refund made / handled) or reopen.
 	 *
-	 * @param string $by refund|manual, or '' to reopen.
+	 * @param string $by   refund|manual|unpaid|withdrawn, or '' to reopen.
+	 * @param string $note Optional note of the shop; cleared on reopen.
 	 */
-	public function set_processed( $by ) {
+	public function set_processed( $by, $note = '' ) {
 		global $wpdb;
-		$this->processed_gmt = $by ? current_time( 'mysql', true ) : null;
-		$this->processed_by  = (string) $by;
+		$this->processed_gmt  = $by ? current_time( 'mysql', true ) : null;
+		$this->processed_by   = (string) $by;
+		$this->processed_note = $by ? (string) $note : '';
 		$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			Install::table(),
 			array(
-				'processed_gmt' => $this->processed_gmt,
-				'processed_by'  => $this->processed_by,
+				'processed_gmt'  => $this->processed_gmt,
+				'processed_by'   => $this->processed_by,
+				'processed_note' => $this->processed_note,
 			),
 			array( 'id' => $this->id )
 		);

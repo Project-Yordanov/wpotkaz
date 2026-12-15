@@ -100,6 +100,22 @@ $otkazpro_date = $order->get_date_created();
 			</ul>
 		<?php endif; ?>
 	<?php else : ?>
+		<?php
+		$otkazpro_explain = (string) apply_filters(
+			'otkazpro_form_notice',
+			sprintf(
+				/* translators: %s: store email */
+				__( 'With this form you withdraw from the purchase of the selected products: you return them and the amount you paid is refunded. If you have a question about your order instead, contact us at %s.', 'otkazpro' ),
+				$store_email
+			),
+			$order
+		);
+		?>
+		<?php if ( '' !== trim( $otkazpro_explain ) ) : ?>
+			<div class="otkazpro__notice otkazpro__notice--info" role="note">
+				<p><?php echo esc_html( $otkazpro_explain ); ?></p>
+			</div>
+		<?php endif; ?>
 		<form class="otkazpro__form" method="post" action="<?php echo esc_url( $form_action ); ?>" data-otkazpro-form="submit">
 
 			<fieldset class="otkazpro__fieldset">

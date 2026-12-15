@@ -4,7 +4,7 @@ Tags: woocommerce, withdrawal, right of withdrawal, returns, gdpr
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,6 +102,13 @@ No. All data stays in your WordPress database and nothing is sent to third parti
 
 == Changelog ==
 
+= 2.4.0 =
+* New: “Withdrawn by the customer” for withdrawals submitted by mistake (the customer keeps the goods). The shop writes how the customer confirmed it; the withdrawal is closed without a refund and without a reminder, and the note is added to the order, the statement view and the CSV export.
+* New: refund status filter “Withdrawn by the customer” and CSV columns “Processed as” and “Note of the shop”.
+* New: step 2 of the form explains in one sentence what a withdrawal is (return of the goods and refund). Change or remove it with the `otkazpro_form_notice` filter.
+* Changed: on new installs the withdrawal link is added only to the “Processing order” email by default. Existing shops keep their current emails.
+* The shop note is cleared when a withdrawal record is anonymised on an erasure request.
+
 = 2.3.0 =
 * New: withdrawals of orders without a received payment (e.g. cash on delivery before delivery, unpaid bank transfer) are marked “No payment to refund” automatically. They get no refund deadline and no reminder. If a payment is received later, the withdrawal is reopened with its refund deadline.
 * New: `otkazpro_nothing_to_refund` filter.
@@ -130,6 +137,9 @@ No. All data stays in your WordPress database and nothing is sent to third parti
 * Fixed links in My account when another plugin imitates WPML.
 
 == Upgrade Notice ==
+
+= 2.4.0 =
+Adds “Withdrawn by the customer” for withdrawals submitted by mistake, with a note of how the customer confirmed it.
 
 = 2.3.0 =
 Withdrawals of unpaid orders (e.g. cash on delivery before delivery) no longer show a refund deadline or trigger reminders.

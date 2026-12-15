@@ -152,11 +152,12 @@ class Privacy {
 			$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 				Install::table(),
 				array(
-					'name'       => '[deleted]',
-					'email'      => 'deleted-' . wp_generate_password( 8, false ) . '@invalid',
-					'ip_address' => '',
-					'user_agent' => '',
-					'reason'     => '',
+					'name'           => '[deleted]',
+					'email'          => 'deleted-' . wp_generate_password( 8, false ) . '@invalid',
+					'ip_address'     => '',
+					'user_agent'     => '',
+					'reason'         => '',
+					'processed_note' => '',
 				),
 				array( 'email' => $email )
 			);

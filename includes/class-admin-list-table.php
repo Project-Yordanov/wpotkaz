@@ -148,6 +148,7 @@ class Admin_List_Table extends \WP_List_Table {
 				<option value="open" <?php selected( $f['refund'], 'open' ); ?>><?php esc_html_e( 'Not processed', 'otkazpro' ); ?></option>
 				<option value="overdue" <?php selected( $f['refund'], 'overdue' ); ?>><?php esc_html_e( 'Overdue', 'otkazpro' ); ?></option>
 				<option value="processed" <?php selected( $f['refund'], 'processed' ); ?>><?php esc_html_e( 'Processed', 'otkazpro' ); ?></option>
+				<option value="withdrawn" <?php selected( $f['refund'], 'withdrawn' ); ?>><?php esc_html_e( 'Withdrawn by the customer', 'otkazpro' ); ?></option>
 			</select>
 			<label for="otkazpro-from"><?php esc_html_e( 'From', 'otkazpro' ); ?></label>
 			<input type="date" id="otkazpro-from" name="date_from" value="<?php echo esc_attr( $f['date_from'] ); ?>" />
@@ -255,7 +256,7 @@ class Admin_List_Table extends \WP_List_Table {
 	 * @return string
 	 */
 	protected function column_refund( $s ) {
-		return Refunds::badge( $s ) . '<br />' . ( $s->processed_gmt ? '' : Refunds::prepare_button( $s ) . ' ' ) . Refunds::processed_button( $s );
+		return Refunds::badge( $s ) . '<br />' . ( $s->processed_gmt ? '' : Refunds::prepare_button( $s ) . ' ' . Refunds::withdrawn_button( $s ) . ' ' ) . Refunds::processed_button( $s );
 	}
 
 	/**

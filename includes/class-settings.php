@@ -57,7 +57,7 @@ class Settings {
 			'text_return_instructions' => '',
 			'reason_field'             => 'no',
 			'notify_emails'            => get_option( 'admin_email' ),
-			'email_link_emails'        => array( 'customer_processing_order', 'customer_completed_order' ),
+			'email_link_emails'        => array( 'customer_processing_order' ),
 			'exclusion_mode'           => 'soft',
 			'exclusion_meta_keys'      => '',
 			'exclusion_label'          => 'no',
@@ -86,6 +86,17 @@ class Settings {
 			);
 		}
 		return self::$defaults;
+	}
+
+	/**
+	 * Upgrade to DB 1.3.0: the default of "Link in order emails" no longer includes the
+	 * "Completed order" email. Shops that never saved the setting keep the old default, so
+	 * their emails do not change on update.
+	 */
+	public static function keep_old_email_link_default() {
+		if ( ! self::is_stored( 'email_link_emails' ) ) {
+			update_option( self::PREFIX . 'email_link_emails', array( 'customer_processing_order', 'customer_completed_order' ) );
+		}
 	}
 
 	/**
@@ -494,7 +505,8 @@ class Settings {
 				'css'     => 'min-width:300px;',
 				'options' => $order_emails,
 				'default' => $d['email_link_emails'],
-				'desc'    => __( 'Adds a “Withdraw from the contract here” link (works without login) to these customer emails.', 'otkazpro' ),
+				'desc'    => __( 'Adds a “Withdraw from the contract here” link (works without login) to these customer emails.', 'otkazpro' )
+					. ' ' . __( 'If you mark orders as completed long after delivery (e.g. in bulk), leave out “Completed order”: customers may take a late email for a new order and submit a withdrawal by mistake.', 'otkazpro' ),
 			),
 			array(
 				'type' => 'sectionend',
